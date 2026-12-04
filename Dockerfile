@@ -22,7 +22,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN /usr/local/bin/python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1" && \
+RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/* && \
+    /usr/local/bin/python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1" && \
+    rm -rf /usr/local/lib/python3.12/ensurepip && \
     groupadd --gid 10001 appgroup && \
     useradd --uid 10001 --gid appgroup --shell /sbin/nologin --create-home appuser
 
